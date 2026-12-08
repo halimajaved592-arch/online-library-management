@@ -1,0 +1,37 @@
+
+name: Online Library CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Website Files
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: |
+          test -f index.html
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+
+  test:
+    name: Run Website Tests
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get Website Files
+        uses: actions/checkout@v4
+
+      - name: Check Required Sections
+        run: |
+          grep -qi "Home" index.html
+          grep -qi "Available Books" index.html
+          grep -qi "Contact" index.html
